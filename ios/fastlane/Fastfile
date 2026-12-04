@@ -1,0 +1,25 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "Build and upload a signed beta to TestFlight"
+  lane :beta do
+    build_number = ENV.fetch("IBOOKS_BUILD_NUMBER")
+    UI.user_error!("IBOOKS_BUILD_NUMBER must be a positive integer") unless build_number.match?(/\A[1-9]\d*\z/)
+
+    api_key = app_store_connect_api_key(
+      key_id: ENV.fetch("APP_STORE_CONNECT_KEY_ID"),
+      issuer_id: ENV.fetch("APP_STORE_CONNECT_ISSUER_ID"),
+      key_filepath: ENV.fetch("APP_STORE_CONNECT_KEY_FILE")
+    )
+
+    ipa = build_app(
+      project: "iBooks.xcodeproj",
+      scheme: "iBooks",
+      export_method: "app-store",
+      output_directory: "fastlane/output",
+      output_name: "iBooks.ipa",
+      xcargs: "CURRENT_PROJECT_VERSION=#{build_number}"
+    )
+    upload_to_testflight(api_key: api_key, ipa: ipa, skip_waiting_for_build_processing: true)
+  end
+end

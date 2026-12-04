@@ -1,0 +1,14 @@
+included:
+  - iBooksApp
+  - iBooksUITests
+  - Sources
+  - Tests
+
+only_rules:
+  - duplicate_imports
+  - force_try
+  - redundant_optional_initialization
+  - trailing_whitespace
+  - unused_closure_parameter
+  - unused_optional_binding
+  - vertical_whitespace

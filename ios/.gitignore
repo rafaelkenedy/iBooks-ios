@@ -1,0 +1,10 @@
+/.build/
+/DerivedData/
+/Config/Local.xcconfig
+/fastlane/report.xml
+/fastlane/output/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+/dist/
+/*.xcresult

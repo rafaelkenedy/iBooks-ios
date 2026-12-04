@@ -1,0 +1,6 @@
+// Use $(SLASH) because xcconfig interprets two literal slashes as a comment.
+SLASH = /
+GOOGLE_BOOKS_KEY =
+FLAGS_ENDPOINT = https:$(SLASH)$(SLASH)seu-dominio.example/flags.json
+SUGGESTIONS_ENDPOINT = https:$(SLASH)$(SLASH)seu-dominio.example/suggestions
+TELEMETRY_ENDPOINT =
