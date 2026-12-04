@@ -7,7 +7,7 @@ included:
 only_rules:
   - duplicate_imports
   - force_try
-  - redundant_optional_initialization
+  - implicit_optional_initialization
   - trailing_whitespace
   - unused_closure_parameter
   - unused_optional_binding

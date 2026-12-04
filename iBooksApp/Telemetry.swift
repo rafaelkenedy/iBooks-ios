@@ -7,7 +7,7 @@ final class Telemetry: NSObject, MXMetricManagerSubscriber, Sendable {
     private struct Event: Encodable {
         let name: String
         let variant: String?
-        var count: Int? = nil
+        var count: Int?
     }
 
     private let endpoint: URL?
